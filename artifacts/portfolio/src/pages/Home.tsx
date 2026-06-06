@@ -141,87 +141,130 @@ export default function Home() {
         </section>
 
         {/* Skills Section */}
-        <section id="skills" className="py-20 bg-muted/30">
-          <div className="container mx-auto px-6">
+        <section id="skills" className="py-24 bg-muted/20 relative overflow-hidden">
+          {/* Background decoration */}
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute top-1/3 left-1/4 w-64 h-64 rounded-full bg-primary/5 blur-3xl" />
+            <div className="absolute bottom-1/3 right-1/4 w-64 h-64 rounded-full bg-accent-foreground/5 blur-3xl" />
+          </div>
+
+          <div className="container mx-auto px-6 relative">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="mb-12"
+              className="mb-14 text-center"
             >
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Technical Arsenal</h2>
-              <p className="text-muted-foreground max-w-2xl text-lg">The tools and technologies I use to bring ideas to life.</p>
+              <span className="text-primary font-mono text-sm tracking-widest uppercase mb-3 block">What I work with</span>
+              <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Skills & Technologies</h2>
+              <p className="text-muted-foreground max-w-xl mx-auto text-lg">From algorithms to interfaces — here's the stack I build with.</p>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                {
-                  title: "Languages",
-                  icon: <Code2 className="w-6 h-6 text-primary" />,
-                  skills: [
-                    { name: "C++", icon: <SiCplusplus className="text-[#00599C]" /> },
-                    { name: "C", icon: <SiC className="text-[#A8B9CC]" /> },
-                    { name: "Python", icon: <SiPython className="text-[#3776AB]" /> }
-                  ]
-                },
-                {
-                  title: "Frontend",
-                  icon: <Layout className="w-6 h-6 text-primary" />,
-                  skills: [
-                    { name: "HTML", icon: <SiHtml5 className="text-[#E34F26]" /> },
-                    { name: "CSS", icon: <span className="text-[#1572B6] font-bold text-xs">CSS3</span> },
-                    { name: "JavaScript", icon: <SiJavascript className="text-[#F7DF1E]" /> },
-                    { name: "React", icon: <SiReact className="text-[#61DAFB]" /> },
-                    { name: "Tailwind", icon: <SiTailwindcss className="text-[#06B6D4]" /> },
-                    { name: "Bootstrap", icon: <SiBootstrap className="text-[#7952B3]" /> }
-                  ]
-                },
-                {
-                  title: "Backend & DB",
-                  icon: <Database className="w-6 h-6 text-primary" />,
-                  skills: [
-                    { name: "MongoDB", icon: <SiMongodb className="text-[#47A248]" /> },
-                    { name: "MySQL", icon: <SiMysql className="text-[#4479A1]" /> }
-                  ]
-                },
-                {
-                  title: "Tools & Core",
-                  icon: <TerminalSquare className="w-6 h-6 text-primary" />,
-                  skills: [
-                    { name: "Git", icon: <SiGit className="text-[#F05032]" /> },
-                    { name: "GitHub", icon: <SiGithub className="text-foreground" /> },
-                    { name: "Figma", icon: <SiFigma className="text-[#F24E1E]" /> },
-                    { name: "Canva", icon: <SiCanva className="text-[#00C4CC]" /> },
-                    { name: "DSA", icon: <Code2 className="text-muted-foreground" /> }
-                  ]
-                }
-              ].map((category, idx) => (
-                <motion.div
-                  key={category.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="bg-card rounded-3xl p-6 border border-border/50 shadow-sm hover:shadow-md transition-shadow"
-                >
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="p-2 bg-primary/10 rounded-xl">
-                      {category.icon}
-                    </div>
-                    <h3 className="font-display font-semibold text-lg">{category.title}</h3>
-                  </div>
-                  <div className="flex flex-wrap gap-3">
-                    {category.skills.map((skill) => (
-                      <div key={skill.name} className="flex items-center gap-2 bg-muted/50 px-3 py-2 rounded-lg text-sm font-medium border border-border/50 hover:border-primary/30 hover:bg-primary/5 transition-colors cursor-default">
+            {/* Category groups */}
+            {[
+              {
+                label: "Languages",
+                color: "#00599C",
+                skills: [
+                  { name: "C++", icon: <SiCplusplus />, color: "#00599C" },
+                  { name: "C", icon: <SiC />, color: "#A8B9CC" },
+                  { name: "Python", icon: <SiPython />, color: "#3776AB" },
+                ]
+              },
+              {
+                label: "Frontend",
+                color: "#61DAFB",
+                skills: [
+                  { name: "HTML5", icon: <SiHtml5 />, color: "#E34F26" },
+                  { name: "CSS3", icon: <span className="font-bold text-[11px] leading-none">CSS3</span>, color: "#1572B6" },
+                  { name: "JavaScript", icon: <SiJavascript />, color: "#F7DF1E" },
+                  { name: "React", icon: <SiReact />, color: "#61DAFB" },
+                  { name: "Tailwind", icon: <SiTailwindcss />, color: "#06B6D4" },
+                  { name: "Bootstrap", icon: <SiBootstrap />, color: "#7952B3" },
+                ]
+              },
+              {
+                label: "Databases",
+                color: "#47A248",
+                skills: [
+                  { name: "MongoDB", icon: <SiMongodb />, color: "#47A248" },
+                  { name: "MySQL", icon: <SiMysql />, color: "#4479A1" },
+                ]
+              },
+              {
+                label: "Tools & Design",
+                color: "#F05032",
+                skills: [
+                  { name: "Git", icon: <SiGit />, color: "#F05032" },
+                  { name: "GitHub", icon: <SiGithub />, color: "#e6edf3" },
+                  { name: "Figma", icon: <SiFigma />, color: "#F24E1E" },
+                  { name: "Canva", icon: <SiCanva />, color: "#00C4CC" },
+                ]
+              },
+              {
+                label: "Core Concepts",
+                color: "#a78bfa",
+                skills: [
+                  { name: "Data Structures", icon: <Code2 />, color: "#a78bfa" },
+                  { name: "Algorithms", icon: <TerminalSquare />, color: "#a78bfa" },
+                ]
+              }
+            ].map((group, gIdx) => (
+              <motion.div
+                key={group.label}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: gIdx * 0.08 }}
+                className="mb-10"
+              >
+                {/* Group label */}
+                <div className="flex items-center gap-3 mb-5">
+                  <span
+                    className="w-2 h-2 rounded-full flex-shrink-0"
+                    style={{ backgroundColor: group.color, boxShadow: `0 0 8px ${group.color}` }}
+                  />
+                  <span className="text-xs font-mono font-semibold tracking-widest uppercase text-muted-foreground">{group.label}</span>
+                  <div className="flex-1 h-px bg-border/40" />
+                </div>
+
+                {/* Skill cards */}
+                <div className="flex flex-wrap gap-3">
+                  {group.skills.map((skill, sIdx) => (
+                    <motion.div
+                      key={skill.name}
+                      initial={{ opacity: 0, scale: 0.85 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.35, delay: gIdx * 0.06 + sIdx * 0.04 }}
+                      whileHover={{ scale: 1.07, y: -2 }}
+                      className="group relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-card border border-border/60 cursor-default transition-all duration-200"
+                      style={{
+                        ["--skill-color" as string]: skill.color,
+                      }}
+                    >
+                      {/* Hover glow border */}
+                      <span
+                        className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
+                        style={{ boxShadow: `inset 0 0 0 1px ${skill.color}60, 0 0 16px ${skill.color}25` }}
+                      />
+                      {/* Icon */}
+                      <span
+                        className="text-xl leading-none flex-shrink-0 transition-all duration-200"
+                        style={{ color: skill.color, filter: `drop-shadow(0 0 6px ${skill.color}80)` }}
+                      >
                         {skill.icon}
-                        <span>{skill.name}</span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+                      </span>
+                      {/* Name */}
+                      <span className="text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors whitespace-nowrap">
+                        {skill.name}
+                      </span>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
           </div>
         </section>
 
